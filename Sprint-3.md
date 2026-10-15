@@ -1,6 +1,6 @@
-## Sprint 3
 
-### Epic: Automated Barcode Scanning & Shared Expenses
+
+## Epic: Automated Barcode Scanning & Shared Expenses
 
 * **Statement:** As a user who shares food with others, I want to scan food barcodes to automatically log items and calculate expenses and reimbursements.
 * **Business Value:** Reduces manual data entry friction, ensures household transparency, and automates cost-splitting.
