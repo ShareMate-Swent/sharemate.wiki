@@ -1,11 +1,7 @@
 
 
 ## Epic: Automated Barcode Scanning & Shared Expenses
-
-* **Statement:** As a user who shares food with others, I want to scan food barcodes to automatically log items and calculate expenses and reimbursements.
-* **Business Value:** Reduces manual data entry friction, ensures household transparency, and automates cost-splitting.
-
----
+Statement: As a household member, I want to scan food items (via barcodes, receipts, and expiry dates) to automatically update our shared fridge inventory and calculate cost-splitting among roommates, so that we eliminate manual data entry and track expenses transparently.
 
 ### User Stories
 
