@@ -1,14 +1,14 @@
 
 
 ## Epic: Automated Barcode Scanning & Shared Expenses
-Statement: As a household member, I want to scan food items (via barcodes, receipts, and expiry dates) to automatically update our shared fridge inventory and calculate cost-splitting among roommates, so that we eliminate manual data entry and track expenses transparently.
-
-### User Stories
+Statement: As a household member, I want to scan food items (via barcodes, receipts, and expiry dates) to automatically update our shared fridge inventory and calculate cost-splitting among roommates, so that we eliminate manual data entry and track expenses transparently.### User Stories
 
 #### 1. Capture & Scanning
 
 * **US 1.1 [#22] - Barcode Photo Capture:** As a user, I want to take a picture of food barcodes using my camera or select one from my gallery, so that the app receives the visual input to process.
 * **US 1.2 [#23] - Barcode Data Recognition:** As a user, I want the app to extract item details and prices from the scanned barcode, so that I do not have to enter data manually.
+* **US 1.3 [#29] - Receipt Scanning & Data Extraction:** As a user, I want to take a picture of a store receipt so that the app can extract all purchased items and their prices at once, adding them automatically to the preview list.
+* **US 1.4 [#30] - Expiry Date Scanning:** As a user, I want to scan the printed expiry date on a product package so that I don't have to select the date manually in a text field.
 
 #### 2. Inventory Integration
 
