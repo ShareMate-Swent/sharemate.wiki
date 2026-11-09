@@ -1,4 +1,4 @@
-Newest one ( Hugo version for M2 ) : https://excalidraw.com/#json=9nzlP1MV6ze7iHKfIobRU,EiGA1-5AbOnojH102BTzlg
+Newest one ( Hugo version for M2 ) : https://excalidraw.com/#json=zVVCkS-woQ9u-lchD4jZo,TB_73tHz_1mAqDoL7b_urw
 
 Inge version for M2 : https://excalidraw.com/#json=mIAVpEc-UwsaxshKW4pCt,hSD3il6lLvYgl-rr7dB2Ow
 
