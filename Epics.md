@@ -1,6 +1,6 @@
 # Project Epics
 
-These three epics group existing User Stories by user goal. The linked issues remain the source of truth for acceptance criteria and delivery status. Grouping a story here does not mean it has been implemented.
+These three epics group existing User Stories by user goal. 
 
 The existing [Automated Barcode Scanning & Shared Expenses epic](Sprint-3) remains documented on the Sprint 3 page.
 
