@@ -2,6 +2,6 @@
 
 Welcome to the sharemate wiki!
 
-[Project Epics](Epics) — User Stories grouped by accounts and household membership, fridge management and food waste reduction, and household communication.
+[Project Epics](Epics) — New feature proposals: a shared shopping list, household chores and rotation, and a shared household calendar.
 
 [Download the latest app APK](https://github.com/ShareMate-Swent/sharemate/releases/latest/download/sharemate.apk)
