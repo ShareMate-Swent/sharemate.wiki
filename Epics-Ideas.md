@@ -1,151 +1,86 @@
 # Project Epics
 
-These three epics propose new features for ShareMate. Each contains new User Stories and acceptance criteria for backlog refinement. The story identifiers below are local to this page; no GitHub issues or delivery milestones have been assigned.
+These epics cover features already discussed in the project that still need implementation or completion. They are based on existing User Stories, rather than new feature ideas. The linked issues remain the reference for scope and acceptance criteria.
 
-The existing [Automated Barcode Scanning & Shared Expenses epic](Sprint-3) remains documented on the Sprint 3 page.
+The breakdowns below organize those stories into user-facing steps; they do not create new GitHub issues or assign new US numbers.
 
-## Epic 1: Shared Shopping List
+## Epic 1: Recipe Suggestions from the Fridge
 
-**Statement:** As a household member, I want to coordinate grocery and household supply purchases with my roommates so that we buy what we need without buying the same things twice.
+**Statement:** As a flatmate, I want recipe suggestions based on the food available in the virtual fridge so that I can plan meals and reduce food waste.
 
-### E1-US1 — Manage shopping list items
+**Existing story:** [US-9 — Automated Recipe Suggestions (#16)](https://github.com/ShareMate-Swent/sharemate/issues/16).
 
-As a household member, I want to add, edit and remove shopping list items so that everyone knows what the household needs.
+**Remaining scope:** The Recipes screen is currently a placeholder. Ingredient-based suggestions and recipe instructions still need to be implemented.
 
-**Acceptance criteria:**
+### User Stories — breakdown of US-9
 
-- An item has a required name, a positive quantity and an optional note, such as a preferred brand or pack size.
-- Members can edit or remove an item, and other members see the updated list when connected.
-- The list clearly separates items still needed from purchased items and displays an empty state when nothing is needed.
+- **Request suggestions:** As a flatmate, I want to request recipes from the fridge so that the suggestions use the ingredients currently available.
+- **Browse matching recipes:** As a flatmate, I want to see the recipes matching my available ingredients so that I can choose what to cook.
+- **Read the instructions:** As a flatmate, I want to open a suggested recipe and read its instructions so that I can prepare the meal.
 
-### E1-US2 — Coordinate who buys what
+### Expected outcome
 
-As a household member, I want to claim items I plan to buy so that my roommates can avoid buying them again.
+- A "Suggest Recipes" action is available from the fridge.
+- Suggestions use the current inventory and are displayed as a list of recipes.
+- Opening a recipe displays its instructions.
+- Loading, no matching recipes and service failures are handled without losing the fridge inventory.
 
-**Acceptance criteria:**
+**Dependencies:** Current fridge inventory and selection of a recipe service, as already planned in US-9. Meal calendars, shopping lists and dietary preference features are not added by this epic.
 
-- A member can claim an unassigned item or release their own claim; the list shows the shopper's display name.
-- If two members claim the same item, only one claim is confirmed and the other member sees that it is already taken.
-- A claim awaiting synchronization is visibly pending and is not presented as confirmed.
+## Epic 2: Complete Household Chat Activity & Notifications
 
-### E1-US3 — Mark purchases and undo mistakes
+**Statement:** As a household member, I want the chat to show shared food activity and notify me about new messages so that I can follow what is happening in the household.
 
-As a household member, I want to mark an item as purchased and undo that action so that the list reflects what still needs buying.
+**Existing stories:**
 
-**Acceptance criteria:**
+- [US-33 — Fridge activity badges in the household chat (#265)](https://github.com/ShareMate-Swent/sharemate/issues/265).
+- [US-36 — Notification on household chat received (#315)](https://github.com/ShareMate-Swent/sharemate/issues/315).
 
-- Marking an item as purchased moves it out of the items still needed.
-- A purchased item can be restored without re-entering its name, quantity or note.
-- Marking an item as purchased does not automatically create a fridge item or expense.
+**Existing foundation:** [US-6 — Household Group Chat (#13)](https://github.com/ShareMate-Swent/sharemate/issues/13) is already closed: basic messaging and history exist. Activity message types also exist in the model. Chat navigation was [temporarily disabled for M2 (#311)](https://github.com/ShareMate-Swent/sharemate/issues/311). This epic covers the remaining integration and features, rather than rebuilding the chat.
 
-### E1-US4 — Use the list while shopping offline
+### User Stories
 
-As a household member shopping without internet access, I want to read the saved list and record changes so that I can continue shopping.
+- **Shared food activity (US-33):** As a household member, I want a badge when someone eats or throws away shared food so that I know what happened and who did it.
+- **New message notifications (US-36):** As a household member, I want to be notified when a new household chat message arrives so that I do not have to keep the chat open to follow the conversation.
 
-**Acceptance criteria:**
+### Expected outcome
 
-- A previously loaded list remains available after restarting the app offline.
-- Adding items and marking purchases update the local list immediately and show a pending status.
-- Pending changes synchronize after reconnection without duplicate entries; rejected changes remain visible with an explanation.
+- The chat is accessible again when its postponed functionality is delivered.
+- Food activity badges show the item name, its image when available, the action, the member's name and the time.
+- Badges are visually distinct from text messages and appear chronologically.
+- Private items do not generate household activity badges.
+- Undoing an accidental eaten/thrown action does not leave a misleading badge, and a badge failure does not block the fridge action.
+- New message notification behavior is implemented after refining US-36, whose issue currently contains only a title and "To be completed".
 
-**Scope and dependencies:** Uses the current household and member profiles. Covers groceries and supplies such as toilet paper or cleaning products. Automatic replenishment, expense creation and inventory updates are outside the first version.
+**Points to refine for US-36:** Notification recipients, behavior while the conversation is open, notification content and the action when tapping it. These are open decisions, not previously agreed acceptance criteria.
 
-## Epic 2: Household Chores & Rotation
+**Dependencies:** Existing chat and household membership, plus fridge actions for US-33. Notifications for food activity badges remain outside US-33. Incident reporting is grouped separately below.
 
-**Statement:** As a flatmate, I want to organize recurring chores and see who is responsible so that household work is clear and shared over time.
+## Epic 3: Incident Reporting & Household Alerts
 
-### E2-US1 — Create and assign a chore
+**Statement:** As a flatmate, I want to report an apartment incident with a photo and description and alert my roommates so that everyone is aware of the problem.
 
-As a household member, I want to create a chore with a due date and an assignee so that everyone knows what needs doing and who is responsible.
+**Existing story:** [US-7 — Incident Reporting & Push Notifications (#14)](https://github.com/ShareMate-Swent/sharemate/issues/14), which already depends on the household chat.
 
-**Acceptance criteria:**
+**Remaining scope:** Photo-based incident reporting and its household alerts remain to be implemented. This is an existing planned feature, separate from ordinary chat messages.
 
-- A chore has a required title, a due date, an optional description and either one current household member as assignee or no assignee.
-- Members can edit or delete a chore; deleting requires confirmation.
-- Assigned and unassigned chores are distinguishable, and assignments cannot target someone outside the household.
+### User Stories — breakdown of US-7
 
-### E2-US2 — Track completion
+- **Describe an incident:** As a flatmate, I want to take a photo or choose one from my gallery and add a description so that I can explain an apartment problem.
+- **Share the report:** As a household member, I want to view reported incidents in the household's shared incident view so that I can see the photo and description.
+- **Alert roommates:** As the member reporting an incident, I want the other household members to receive a push notification so that they become aware of the issue promptly.
 
-As a household member, I want to mark a chore as completed and reopen it after a mistake so that the household can track remaining work.
+### Expected outcome
 
-**Acceptance criteria:**
+- Reporting supports camera capture or gallery selection and a text description.
+- A saved report is visible to members of the same household.
+- Saving the incident triggers a push notification to the other household members.
+- The report is integrated with the chat as planned in US-7.
 
-- Each occurrence has a visible pending or completed status.
-- Completing an occurrence records who completed it and when; repeating the action does not create another completion.
-- Reopening restores that occurrence to pending without creating an extra occurrence.
+**Point to refine:** US-7 mentions both chat integration and an "Incidents" or dashboard view. The team still needs to choose how these entry points fit together before implementing the screens.
 
-### E2-US3 — Rotate recurring chores
+**Dependencies:** Household chat, photo storage and push notification delivery. Repair assignments, incident resolution workflows and maintenance calendars are not added by this epic.
 
-As a household member, I want recurring chores to rotate among selected roommates so that the same person does not always get the same task.
+## Scope boundary
 
-**Acceptance criteria:**
-
-- A chore can repeat weekly with an ordered rotation of selected current members.
-- Completing an occurrence creates the next occurrence once, seven days after its scheduled date, assigned to the next eligible member.
-- Members who leave are skipped; if no eligible member remains, the next occurrence is unassigned.
-- Reopening the preceding occurrence does not create or rotate another next occurrence.
-
-### E2-US4 — See my upcoming and overdue chores
-
-As a household member, I want a view of my upcoming and overdue chores so that I can plan my work.
-
-**Acceptance criteria:**
-
-- Members can switch between all household chores and their own assignments.
-- Pending chores appear by due date, with overdue chores clearly identified; completed chores can be viewed separately.
-- Previously loaded chores remain readable offline, and loading failures offer a retry without showing an empty household as if it had no chores.
-
-**Scope and dependencies:** Uses household membership and member profiles. The first version covers one-off chores and weekly rotation. Points, rankings, automatic penalties and notification reminders are outside this epic.
-
-## Epic 3: Shared Household Calendar
-
-**Statement:** As a household member, I want a shared calendar for visits, meals and apartment events so that we can plan together and avoid scheduling surprises.
-
-### E3-US1 — Create and manage a household event
-
-As a household member, I want to publish an event with its time and details so that my roommates know what is planned.
-
-**Acceptance criteria:**
-
-- An event has a required title, start and end date/time, plus an optional location and description; the end must be after the start.
-- The creator can edit or cancel the event; other members can view it but cannot edit or cancel it.
-- Cancelling an event keeps a visible cancelled status and removes it from upcoming active events.
-
-### E3-US2 — Browse the household agenda
-
-As a household member, I want to browse upcoming events by date so that I can check the household's plans.
-
-**Acceptance criteria:**
-
-- The agenda lists active events in chronological order and allows filtering by a selected day.
-- Each entry shows its title, start/end time and creator; opening it displays the full details.
-- Times are displayed in the device's local time zone, and an event spanning multiple days appears on every day it overlaps.
-
-### E3-US3 — Respond to an invitation
-
-As a household member, I want to indicate whether I will attend an event so that the organizer can plan for the right number of people.
-
-**Acceptance criteria:**
-
-- A member can choose Going, Maybe or Not going and change their response.
-- Each member has at most one current response per event; no response is shown separately from Not going.
-- The event details show responses using member display names; members can change only their own response.
-
-### E3-US4 — Set a personal event reminder
-
-As a household member, I want to choose a reminder for an event so that I do not forget it.
-
-**Acceptance criteria:**
-
-- A member can select no reminder, 15 minutes before or one day before an upcoming event.
-- Reminders are personal; changing one does not change another member's preference.
-- A reminder already scheduled on the device works offline. Once an event change or cancellation reaches the device, its reminder is updated or cancelled.
-- Denying notification permission keeps the calendar usable and explains why reminders cannot be delivered.
-
-**Scope and dependencies:** Uses household membership and member profiles; reminders use device notifications. External calendar synchronization, recurring events and automatic creation of events from chores are outside the first version.
-
-## Rules shared by the three epics
-
-- Only authenticated current household members can access household lists, chores and events; authorization must also be enforced by the data layer's security rules.
-- Switching accounts or households must never display the previous household's data. Revoked membership must prevent subsequent server reads and writes.
-- Queued writes must remain scoped to their originating account and household. A server rejection must not be displayed as a successful save.
+The existing [Automated Barcode Scanning & Shared Expenses epic](Sprint-3) remains on the Sprint 3 page.
