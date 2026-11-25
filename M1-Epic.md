@@ -1,4 +1,4 @@
-## Epic: Core ShareMate Experience — M1
+## Epic E1: Core ShareMate Experience — M1
 
 **Statement:** As a ShareMate user, I want to securely sign in, create or join a household, and manage my fridge inventory, so that I can easily keep track of my food, share it with my household members and reduce food waste.
 
