@@ -2,6 +2,8 @@
 
 Every user story (`US-n`) and sub-story (`US-n.k`) with its GitHub issue. Tasks are `Task n.k` (n = the story number) and are listed under their story in the issue itself. A number is never reused: when an item is merged or removed, it is listed under *Retired numbers*.
 
+In issue bodies and PR descriptions, the previous number is kept in parentheses, for example `US-9.5 (US 2.2)`. State and milestone are as of 26 November 2026.
+
 **Epics:** E1 [Core ShareMate Experience — M1](M1-Epic) · E2 [Automated Barcode Scanning & Shared Expenses](M2-Epic) · E3 Recipe Suggestions from the Fridge, E4 Household Chat Activity & Notifications, E5 Incident Reporting & Household Alerts ([M3 Epics](M3-Epics)). "Technical" and "Miscellaneous" are catch-all values of the Epic field, not epics.
 
 | Story | Issue | Title | Epic | Milestone | State |
@@ -13,7 +15,7 @@ Every user story (`US-n`) and sub-story (`US-n.k`) with its GitHub issue. Tasks 
 | US-5 | [#12](https://github.com/ShareMate-Swent/sharemate/issues/12) | Barcode Scanning for Quick Add | Technical | M2 | closed |
 | US-6 | [#13](https://github.com/ShareMate-Swent/sharemate/issues/13) | Household Group Chat | Technical | M2 | closed |
 | US-7 | [#14](https://github.com/ShareMate-Swent/sharemate/issues/14) | Incident Reporting & Push Notifications | E5 | M3 | open |
-| &nbsp;&nbsp;&nbsp;↳ US-7.1 | [#357](https://github.com/ShareMate-Swent/sharemate/issues/357) | Incident photo capture |  | M3 | open |
+| &nbsp;&nbsp;&nbsp;↳ US-7.1 | [#357](https://github.com/ShareMate-Swent/sharemate/issues/357) | Incident photo capture |  | M3 | closed |
 | &nbsp;&nbsp;&nbsp;↳ US-7.2 | [#358](https://github.com/ShareMate-Swent/sharemate/issues/358) | Incident photo storage |  | M3 | closed |
 | &nbsp;&nbsp;&nbsp;↳ US-7.3 | [#359](https://github.com/ShareMate-Swent/sharemate/issues/359) | Incident message type |  | M3 | closed |
 | &nbsp;&nbsp;&nbsp;↳ US-7.4 | [#360](https://github.com/ShareMate-Swent/sharemate/issues/360) | Incident message rules |  | M3 | closed |
@@ -25,8 +27,8 @@ Every user story (`US-n`) and sub-story (`US-n.k`) with its GitHub issue. Tasks 
 | US-9 | [#16](https://github.com/ShareMate-Swent/sharemate/issues/16) | Automated Recipe Suggestions | E3 | M3 | open |
 | &nbsp;&nbsp;&nbsp;↳ US-9.1 | [#338](https://github.com/ShareMate-Swent/sharemate/issues/338) | Recipe service |  | M3 | open |
 | &nbsp;&nbsp;&nbsp;↳ US-9.2 | [#339](https://github.com/ShareMate-Swent/sharemate/issues/339) | Available ingredients |  | M3 | closed |
-| &nbsp;&nbsp;&nbsp;↳ US-9.3 | [#340](https://github.com/ShareMate-Swent/sharemate/issues/340) | Ingredient expiry status |  | M3 | open |
-| &nbsp;&nbsp;&nbsp;↳ US-9.4 | [#341](https://github.com/ShareMate-Swent/sharemate/issues/341) | Suggest Recipes button |  | M3 | open |
+| &nbsp;&nbsp;&nbsp;↳ US-9.3 | [#340](https://github.com/ShareMate-Swent/sharemate/issues/340) | Ingredient expiry status |  | M3 | closed |
+| &nbsp;&nbsp;&nbsp;↳ US-9.4 | [#341](https://github.com/ShareMate-Swent/sharemate/issues/341) | Suggest Recipes button |  | M3 | closed |
 | &nbsp;&nbsp;&nbsp;↳ US-9.5 | [#342](https://github.com/ShareMate-Swent/sharemate/issues/342) | Recipe list |  | M3 | open |
 | &nbsp;&nbsp;&nbsp;↳ US-9.6 | [#343](https://github.com/ShareMate-Swent/sharemate/issues/343) | Full matches first |  | M3 | open |
 | &nbsp;&nbsp;&nbsp;↳ US-9.7 | [#344](https://github.com/ShareMate-Swent/sharemate/issues/344) | Recipe options (filter / sort bar) |  | M3 | open |
@@ -37,7 +39,7 @@ Every user story (`US-n`) and sub-story (`US-n.k`) with its GitHub issue. Tasks 
 | US-11 | [#18](https://github.com/ShareMate-Swent/sharemate/issues/18) | Filter and Sort Items | E1 | M1 | closed |
 | US-12 | [#19](https://github.com/ShareMate-Swent/sharemate/issues/19) | Shared and Personal Items | Technical | M2 | closed |
 | US-13 | [#20](https://github.com/ShareMate-Swent/sharemate/issues/20) | Expiry Reminders | Technical | M2 | closed |
-| US-14 | [#21](https://github.com/ShareMate-Swent/sharemate/issues/21) | Scan Expiry Dates | E2 | M3 | open |
+| US-14 | [#21](https://github.com/ShareMate-Swent/sharemate/issues/21) | Scan Expiry Dates | E2 | M3 | closed |
 | US-15 | [#22](https://github.com/ShareMate-Swent/sharemate/issues/22) | Private or Shared Fridge | — | M2 | closed |
 | US-16 | [#23](https://github.com/ShareMate-Swent/sharemate/issues/23) | App Navigation | E1 | M1 | closed |
 | US-17 | [#26](https://github.com/ShareMate-Swent/sharemate/issues/26) | Images of items in the fridge | E1 | M2 | open |
@@ -66,15 +68,21 @@ Every user story (`US-n`) and sub-story (`US-n.k`) with its GitHub issue. Tasks 
 
 ## Previous numbering
 
-Some PR titles still use the old local numbering of the wiki pages:
+Some PR titles and old comments still use an earlier numbering:
 
-| Old (wiki page) | Current |
+| Old | Current |
 |---|---|
 | M2 page: `US 1.1` … `US 4.2` (written `[#22]` … `[#28]`) | `US-22` … `US-29` (issues [#138](https://github.com/ShareMate-Swent/sharemate/issues/138) … [#145](https://github.com/ShareMate-Swent/sharemate/issues/145)); `US 1.4` is now `US-14` ([#21](https://github.com/ShareMate-Swent/sharemate/issues/21)) |
-| M3 Epic 1: `US 1.1` … `US 3.1` | `US-9.1` … `US-9.10` |
-| M3 Epic 2: `US 1.1`, `2.1`, `2.2`, `2.3`, `2.6` | `Task 6.5`, `Task 33.1`, `Task 33.4`, `Task 33.2`, `Task 33.3` |
-| M3 Epic 2: `US 3.1`, `3.2`, `4.3`, `4.4` | `Task 36.1`, `Task 36.2`, `Task 36.3`, `Task 36.4` |
-| M3 Epic 3: `US 1.1` … `US 3.2` | `US-7.1` … `US-7.8` |
+| M3 page, Epic 1: `US 1.1` … `US 3.1` | `US-9.1` … `US-9.10` |
+| M3 page, Epic 2: `US 1.1`, `2.1`, `2.2`, `2.3`, `2.6` | `Task 6.5`, `Task 33.1`, `Task 33.4`, `Task 33.2`, `Task 33.3` |
+| M3 page, Epic 2: `US 3.1`, `3.2`, `4.3`, `4.4` | `Task 36.1`, `Task 36.2`, `Task 36.3`, `Task 36.4` |
+| M3 page, Epic 3: `US 1.1` … `US 3.2` | `US-7.1` … `US-7.8` |
+| `Epic 1`, `Epic 2`, `Epic 3` (M3 page) | `E3`, `E4`, `E5` |
+| US-23: `PR 1`, `PR 2`, `PR 3` and titles `[US-23 PR1]` … `[US-23 PR3]` | `Task 23.1` ([#156](https://github.com/ShareMate-Swent/sharemate/issues/156)), `Task 23.2` ([#155](https://github.com/ShareMate-Swent/sharemate/issues/155)), `Task 23.3` ([#157](https://github.com/ShareMate-Swent/sharemate/issues/157)); `Task 23.4` ([#160](https://github.com/ShareMate-Swent/sharemate/issues/160)) is the Figma update |
+| US-27: `Task 4.1` … `4.4` and titles `[US-27 PR2]`, `[US-27 PR3]`, `[US-27 / US-28 PR1]` | `Task 27.1` … `27.4`; issues `Task 27.2` ([#217](https://github.com/ShareMate-Swent/sharemate/issues/217)), `Task 27.3` ([#231](https://github.com/ShareMate-Swent/sharemate/issues/231)), `Task 27.5` ([#209](https://github.com/ShareMate-Swent/sharemate/issues/209)) |
+| US-28: `Task 4.5` … `4.8` and titles `[US-28] Task 4.7`, `Tasks 4.5 and 4.8` | `Task 28.1` … `28.4`; issues `Task 28.1` ([#299](https://github.com/ShareMate-Swent/sharemate/issues/299)), `Task 28.3` ([#288](https://github.com/ShareMate-Swent/sharemate/issues/288)), `Task 28.5` ([#298](https://github.com/ShareMate-Swent/sharemate/issues/298)) |
+
+US-14 keeps its numbering: `Task 14.1` ([#447](https://github.com/ShareMate-Swent/sharemate/issues/447)), `Task 14.2` ([#419](https://github.com/ShareMate-Swent/sharemate/issues/419)), `Task 14.3` ([#479](https://github.com/ShareMate-Swent/sharemate/issues/479)).
 
 ## Retired numbers
 
