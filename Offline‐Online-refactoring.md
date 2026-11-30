@@ -72,6 +72,7 @@ Track E   OP-17 + OP-18 ─► OP-19 ─► OP-20 ─┐
 |---|---|---|
 | `ui/fridge/FridgeViewModel.kt` | OP-01, OP-02, OP-03, OP-07, OP-12, OP-06 | Each task edits its own function; merge the small ones first |
 | `model/item/FirebaseItemRepository.kt` | OP-01, OP-02, OP-03, OP-04, OP-06 | Same: one function each |
+| `model/chat/FirebaseChatRepository.kt` | OP-03, OP-08, OP-09 | Same: one function each (OP-03 only touches `stableActivityId`) |
 | `firestore.rules` | OP-03, OP-04, OP-17 | Keep each change in its own block (items vs ledger) |
 | `docs/offline-online-policy.md` | every task (section 9 line) | Edit only your own line |
 | `res/values/strings.xml` and feature string files | many | Add strings in a feature file when one exists |
@@ -82,7 +83,7 @@ Merge order tip: small PRs first (OP-11, OP-10, OP-03), then medium ones. A bran
 
 | # | Decision | Needed by | Recommendation |
 |---|---|---|---|
-| D1 | A status write with the **same** value on an eaten or discarded item cannot be refused by rules (see OP-00). Accept it as a harmless no-op, or add a marker field to make it refusable? | OP-00, OP-03 | Accept as a no-op; keep one chat message through the deterministic message id |
+| D1 | A status write with the **same** value on an eaten or discarded item cannot be refused by rules (see OP-00). Accept it as a harmless no-op, or add a marker field to make it refusable? | OP-00, OP-03 | **Decided:** accept as a no-op. The marker-field alternative (`statusChangedAt`) is written in the policy in parentheses and stays possible later. One chat message needs a code change: drop the sender id from the activity message id (OP-03) |
 | D2 | Source of the "syncing" banner state: aggregate `hasPendingWrites` of all listeners, or `waitForPendingWrites()` | OP-13 | Present both with their failure behaviour in the issue, then decide |
 | D3 | Are the +/- buttons in scope? | OP-06 | Optional; do it last if time allows |
 | D4 | Keep chat **activity** messages (eaten/discarded, replayed from a durable store) awaiting the server; queue only text messages | OP-08 | Yes |
@@ -101,7 +102,7 @@ Sizes are rough: **S** under ~150 changed lines, **M** a few hundred, **L** larg
 - **Goal:** one tracking issue for this plan, and a policy text that rules can really enforce.
 - **Do:**
   1. Create or reopen the tracking issue and one sub-issue per task, with label, milestone and assignee.
-  2. Docs-only PR correcting §2.4, §5 and §7. The policy says a second status write on a terminal item is refused "even with the same value". Firestore rules cannot do this: after the write, the item looks the same as before, and `request.resource.data.diff(resource.data).affectedKeys()` does not list a field whose value did not change, so the rules cannot tell "wrote EATEN again" from "did not touch the status". What rules can enforce: **a different value is refused** (`EATEN` then `DISCARDED`, or back to `ACTIVE`). A same-value write is accepted and changes nothing. There is still one chat message, because the activity message id is `itemId:TYPE` (`FridgeViewModel.kt`, `PENDING_ACTIVITY_ID_SEPARATOR`) and only the original sender can rewrite it (`firestore.rules`, chat block).
+  2. Docs-only PR correcting §2.4, §5 and §7. The policy says a second status write on a terminal item is refused "even with the same value". Firestore rules cannot do this: after the write, the item looks the same as before, and `request.resource.data.diff(resource.data).affectedKeys()` does not list a field whose value did not change, so the rules cannot tell "wrote EATEN again" from "did not touch the status". What rules can enforce: **a different value is refused** (`EATEN` then `DISCARDED`, or back to `ACTIVE`). A same-value write is accepted and changes nothing (the marker-field alternative `statusChangedAt` is noted in parentheses, not chosen). One chat message is left only if the activity message id stops containing the sender: today `FirebaseChatRepository.stableActivityId` hashes the household, the **sender** and `itemId:TYPE` (`FridgeViewModel.kt`, `PENDING_ACTIVITY_ID_SEPARATOR`), so two members leave two messages. The policy states the target (an id without the sender, rewritable only by the sender of the first message, `firestore.rules`, chat block) and §9 lists the gap; the code change is in OP-03. The same PR describes how a refused write is explained (see OP-03).
   3. Rewrite the matching test lines in §7.
 - **Done when:** the policy states only what the rules enforce, and the tracking issue lists every task below.
 
@@ -130,13 +131,17 @@ Sizes are rough: **S** under ~150 changed lines, **M** a few hundred, **L** larg
 - **Done when:** unchanged fields are never written.
 
 #### OP-03: Status transition rule
-- **Size:** S/M. **Depends on:** OP-00 (wording and D1). **Policy:** §2.4, §5.
-- **Goal:** the first terminal status wins; a later different one is refused.
-- **Start from:** `firestore.rules` (item update block), `ui/fridge/FridgeViewModel.kt` (`setItemStatus`, `reportStatusError`), string resources, a new rules test file.
-- **Do:** in the item update rule, when the status differs from the stored one, the stored one must be `ACTIVE`. Show a clear message when the write is refused ("already marked as eaten/discarded"). The chat activity is already posted only after a confirmed write.
-- **If it fails:** offline, both writes are queued; the first to reach the server wins; the other is refused, the local value reverts to the winner's, and its author sees the message.
-- **Tests (rules):** `ACTIVE` to `EATEN` allowed; `EATEN` to `DISCARDED` refused; `EATEN` to `ACTIVE` refused; same value accepted as a no-op; other field edited on a terminal item allowed. Emulator: two clients, one winner, one chat message.
-- **Done when:** the rules tests pass and the message is shown on a refused status write.
+- **Size:** M. **Depends on:** OP-00 (wording and D1). **Policy:** §2.4, §5.
+- **Goal:** the first terminal status wins; a later different one is refused; two members marking the same item eaten leave one chat message.
+- **Start from:** `firestore.rules` (item update block), `ui/fridge/FridgeViewModel.kt` (`setItemStatus`, `reportStatusError`), `model/chat/FirebaseChatRepository.kt` (`stableActivityId`), string resources, a new rules test file.
+- **Do:**
+  - In the item update rule, when the status differs from the stored one, the stored one must be `ACTIVE`. A same-value write stays accepted (decision D1).
+  - Explain the refusal. Every refusal by the rules is the same permission-denied error, so after a refused status write read the item from the server once, through a repository method (ViewModels never import Firebase) and in its own small class, not in `FridgeViewModel`. A terminal status gives "already marked as eaten/discarded", a missing item gives "This item was deleted", a denied read gives "This item is no longer shared with you", and a failed read gives the generic message. That read is never retried.
+  - Remove the sender id from the activity message id in `stableActivityId`. The second member's activity write is then refused by `isIdenticalActivityReplay` and dropped, as the app already does for a refusal. Messages already posted keep their old ids; nothing is migrated.
+  - The chat activity is already posted only after a confirmed write.
+- **If it fails:** offline, both writes are queued; the first to reach the server wins; the other is refused, the local value reverts to the winner's, and its author sees the reason. If both members marked the item eaten, both writes are accepted and the second activity message is refused and dropped, so one message is left (the name on it is that of the member whose app posted first).
+- **Tests (rules):** `ACTIVE` to `EATEN` allowed; `EATEN` to `DISCARDED` refused; `EATEN` to `ACTIVE` refused; same value accepted as a no-op; other field edited on a terminal item allowed. Emulator: two clients with different statuses leave one winner and one refusal; two clients marking eaten leave one chat message; each refusal reason (terminal, deleted, access lost, failed read) gives its message; the activity id is the same for two senders. Unit tests for the new class and for the id.
+- **Done when:** the rules tests pass, a refused status write shows the message that names its reason, and two members marking the same item eaten leave one chat message.
 
 #### OP-04: `lastEditedBy` and `lastEditedAt`
 - **Size:** M/L. **Depends on:** OP-02, OP-03. **Policy:** §2.2, §5.
@@ -169,7 +174,7 @@ Sizes are rough: **S** under ~150 changed lines, **M** a few hundred, **L** larg
 #### OP-08: Queued chat text messages
 - **Size:** M. **Depends on:** none (decision D4). **Policy:** §2.7, §9 (chat).
 - **Start from:** `model/chat/FirebaseChatRepository.kt` (`post` and `writeMessage` wait on `set(...).await()`), `ui/chat/ChatViewModel.kt`.
-- **Do:** text messages return after SDK submission; the local snapshot already shows the message as pending. **Leave the activity messages (eaten/discarded) as they are**: they are replayed from a durable store and rely on telling a transient failure from a refusal. Incident messages stay online only.
+- **Do:** text messages return after SDK submission; the local snapshot already shows the message as pending. **Leave the activity messages (eaten/discarded) as they are**: they are replayed from a durable store and rely on telling a transient failure from a refusal (OP-03 changes only their document id, not how they are sent). Incident messages stay online only.
 - **If it fails:** a server refusal shows the message as rejected; the app does not retry it.
 - **Tests:** a never-completing task does not block sending; refusal handling; activity path unchanged.
 
@@ -189,7 +194,7 @@ Sizes are rough: **S** under ~150 changed lines, **M** a few hundred, **L** larg
 
 #### OP-11: Explicit Firestore cache and `Application` class
 - **Size:** S. **Depends on:** none. **Policy:** §4.1, §9 (infrastructure).
-- **Why:** the app has no `Application` class and many places call `FirebaseFirestore.getInstance()` (activity and workers). Settings must be applied before the first use.
+- **Why:** the app has no `Application` class and many places call `FirebaseFirestore.getInstance()` (activity and workers). Settings must be applied before the first use. The SDK default already keeps a persistent cache on Android, so pending writes survive a restart today; this task makes the size explicit and the configuration central.
 - **Do:** add an `Application` class (declare it in the manifest) that applies the persistent cache settings through a small injected configurator class. The cache size is a named constant defined once. Pending writes are never evicted; only cached documents are.
 - **Tests:** the configurator applies the settings once; it runs before the first use (activity, workers).
 
@@ -216,10 +221,11 @@ Sizes are rough: **S** under ~150 changed lines, **M** a few hundred, **L** larg
 ### Track D: finance foundations
 
 #### OP-16: Balances derived from the cache
-- **Size:** M. **Depends on:** none. **Policy:** §2.6, §9 (finances).
-- **Start from:** `model/finance/FirestoreHouseholdFinanceRepository.kt`, `FirestoreFinanceSnapshots.kt` (`isServerConfirmed`), `HouseholdFinanceSnapshot.kt`, `ui/finance/BalancesUiState.kt` (`Offline`), `BalancesScreen.kt`.
-- **Do:** compute balances from cached data on every device; label them *provisional* while a write is pending or the data comes from the cache; keep an offline state only when there is no data at all.
-- **Tests:** cached balances shown offline; provisional label; empty cache.
+- **Size:** S (smaller than first estimated). **Depends on:** none. **Policy:** §2.6, §9 (finances).
+- **State today:** mostly done. `FirestoreHouseholdFinanceRepository` already publishes cached ledgers with `isSynced` false, `SettlementViewModel` shows an offline state only when the cache is empty, and the balances show "Showing cached balances. Waiting for the server to confirm them." (`settlement_cached_balances`). Tests exist (`cachedLedgerIsPublishedWithoutWaitingForServer` and `eachCachedOrPendingSourceMakesTheLedgerProvisional` in `FirestoreHouseholdFinanceRepositoryTest`).
+- **Start from:** `model/finance/FirestoreHouseholdFinanceRepository.kt`, `FirestoreHouseholdExpenseRepository.kt`, `FirestoreFinanceSnapshots.kt` (`isServerConfirmed`), `HouseholdFinanceSnapshot.kt`, `ui/finance/BalancesUiState.kt` (`Offline`), `BalancesScreen.kt`.
+- **Do:** check by hand in the app, offline with a filled cache, that balances show with the provisional note, and that an empty cache shows the offline state. `FirestoreHouseholdExpenseRepository` still skips cached snapshots (its own test asserts it) and no class in the app uses it: make it follow the same rule, or remove it if nothing will use it. Then remove the finance balances line from §9 of the policy.
+- **Tests:** the existing tests cover cached balances, the provisional flag and the empty cache; add only what the change to `FirestoreHouseholdExpenseRepository` needs.
 
 #### OP-17: Ledger rules and rules tests
 - **Size:** M. **Depends on:** none. **Policy:** §2.6, §5, §8.2.
