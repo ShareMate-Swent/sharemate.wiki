@@ -69,7 +69,7 @@ Track E   OP-17 + OP-18 ─► OP-19 ─► OP-20 ─┐
 
 | Shared file | Tasks that touch it | Rule |
 |---|---|---|
-| `ui/fridge/FridgeViewModel.kt` | OP-01, OP-02, OP-03, OP-12 | Each task edits its own function; merge the small ones first |
+| `ui/fridge/FridgeViewModel.kt` | OP-01, OP-02, OP-03, OP-12 | Each task edits its own function; merge the small ones first (OP-03 only adds a call in the failure branches of `saveEdit` and the sharing change) |
 | `model/item/FirebaseItemRepository.kt` | OP-01, OP-02, OP-03, OP-04 | Same: one function each |
 | `model/chat/FirebaseChatRepository.kt` | OP-03, OP-08, OP-09 | Same: one function each (OP-03 only touches `stableActivityId`) |
 | `firestore.rules` | OP-03, OP-04, OP-17 | Keep each change in its own block (items vs ledger) |
@@ -101,7 +101,7 @@ Sizes are rough: **S** under ~150 changed lines, **M** a few hundred, **L** larg
 - **Goal:** one tracking issue for this plan, and a policy text that rules can really enforce.
 - **Do:**
   1. Create or reopen the tracking issue and one sub-issue per task, with label, milestone and assignee.
-  2. Docs-only PR correcting §2.4, §5 and §7. The policy says a second status write on a terminal item is refused "even with the same value". Firestore rules cannot do this: after the write, the item looks the same as before, and `request.resource.data.diff(resource.data).affectedKeys()` does not list a field whose value did not change, so the rules cannot tell "wrote EATEN again" from "did not touch the status". What rules can enforce: **a different value is refused** (`EATEN` then `DISCARDED`, or back to `ACTIVE`). A same-value write is accepted and changes nothing (the marker-field alternative `statusChangedAt` is noted in parentheses, not chosen). One chat message is left only if the activity message id stops containing the sender: today `FirebaseChatRepository.stableActivityId` hashes the household, the **sender** and `itemId:TYPE` (`FridgeViewModel.kt`, `PENDING_ACTIVITY_ID_SEPARATOR`), so two members leave two messages. The policy states the target (an id without the sender, rewritable only by the sender of the first message, `firestore.rules`, chat block) and §9 lists the gap; the code change is in OP-03. The same PR describes how a refused write is explained (see OP-03).
+  2. Docs-only PR correcting §2.4, §5 and §7. The policy says a second status write on a terminal item is refused "even with the same value". Firestore rules cannot do this: after the write, the item looks the same as before, and `request.resource.data.diff(resource.data).affectedKeys()` does not list a field whose value did not change, so the rules cannot tell "wrote EATEN again" from "did not touch the status". What rules can enforce: **a different value is refused** (`EATEN` then `DISCARDED`, or back to `ACTIVE`). A same-value write is accepted and changes nothing (the marker-field alternative `statusChangedAt` is noted in parentheses, not chosen). One chat message is left only if the activity message id stops containing the sender: today `FirebaseChatRepository.stableActivityId` hashes the household, the **sender** and `itemId:TYPE` (`FridgeViewModel.kt`, `PENDING_ACTIVITY_ID_SEPARATOR`), so two members leave two messages. The policy states the target (an id without the sender, rewritable only by the sender of the first message, `firestore.rules`, chat block) and §9 lists the gap; the code change is in OP-03. The same PR describes in §2.5 how a refused item write is explained (see OP-03).
   3. Rewrite the matching test lines in §7.
 - **Done when:** the policy states only what the rules enforce, and the tracking issue lists every task below.
 
@@ -123,26 +123,26 @@ OP-06 (the +/- quantity buttons) and OP-07 (the confirmation before eaten or dis
 - **Done when:** adding an item offline never leaves the dialog in a saving state.
 
 #### OP-02: Edit writes only the changed fields, atomically
-- **Size:** M. **Depends on:** none. **Policy:** §2.2, §2.3, §8.1.
+- **Size:** M. **Depends on:** none. **Policy:** §2.2, §2.3, §2.5, §8.1.
 - **Goal:** two members editing different fields offline keep both changes.
 - **Start from:** `model/item/FirebaseItemRepository.kt` (`updateItem` always writes name, quantity and expiration date), `model/item/ItemWrite.kt` (`ItemEdit`), `ui/fridge/FridgeViewModel.kt` (`saveEdit` and the opened-draft comparison already used for sharing and category).
 - **Do:** compare each field with the value the dialog opened with; send one `update()` with only the changed fields; send nothing when nothing changed. Quantity from the form is the absolute value. Never `set(..., merge)` on an item (it would recreate a deleted one).
-- **If it fails:** the whole edit is refused or applied; on refusal the local values revert and the existing edit error is shown. A deleted item shows "This item was deleted".
+- **If it fails:** the whole edit is refused or applied; on refusal the local values revert and the existing edit error (`fridge_edit_sync_failed`) is shown. The reason ("This item was deleted", "no longer shared") is named by the refusal explainer built in OP-03; until OP-03 merges, the generic message stays.
 - **Tests:** each field alone, several fields, no change; emulator test with a second writer (the `adminPatch` pattern): different fields both kept, same field last arrival wins.
 - **Done when:** unchanged fields are never written.
 
-#### OP-03: Status transition rule
-- **Size:** M. **Depends on:** OP-00 (wording and D1). **Policy:** §2.4, §5.
-- **Goal:** the first terminal status wins; a later different one is refused; two members marking the same item eaten leave one chat message.
-- **Start from:** `firestore.rules` (item update block), `ui/fridge/FridgeViewModel.kt` (`setItemStatus`, `reportStatusError`), `model/chat/FirebaseChatRepository.kt` (`stableActivityId`), string resources, a new rules test file.
+#### OP-03: Status transition rule and refusal explanation
+- **Size:** M. **Depends on:** OP-00 (wording and D1). **Policy:** §2.4, §2.5, §5.
+- **Goal:** the first terminal status wins; a later different one is refused; two members marking the same item eaten leave one chat message; a refused edit, status or sharing write tells the author why.
+- **Start from:** `firestore.rules` (item update block), `ui/fridge/FridgeViewModel.kt` (`setItemStatus`, `reportStatusError`, and only the failure branches of `saveEdit` and the sharing change), `model/chat/FirebaseChatRepository.kt` (`stableActivityId`), string resources, a new rules test file.
 - **Do:**
   - In the item update rule, when the status differs from the stored one, the stored one must be `ACTIVE`. A same-value write stays accepted (decision D1).
-  - Explain the refusal. Every refusal by the rules is the same permission-denied error, so after a refused status write read the item from the server once, through a repository method (ViewModels never import Firebase) and in its own small class, not in `FridgeViewModel`. A terminal status gives "already marked as eaten/discarded", a missing item gives "This item was deleted", a denied read gives "This item is no longer shared with you", and a failed read gives the generic message. That read is never retried.
+  - Explain the refusal, for every item write (edit, status, sharing). Every refusal by the rules is the same permission-denied error, so after a refused item write read the item from the server once, through a repository method (ViewModels never import Firebase) and in its own small class, not in `FridgeViewModel`. A missing item gives "This item was deleted", a denied read gives "This item is no longer shared with you", and, for a status write only, a terminal status gives "already marked as eaten/discarded". Anything else, or a failed read, gives the generic message of that write (`fridge_edit_sync_failed`, `fridge_status_sync_failed`, ...). That read is never retried. Call the class from the failure branches of the edit, status and sharing writes; the edit keeps its generic message until this task merges (OP-02).
   - Remove the sender id from the activity message id in `stableActivityId`. The second member's activity write is then refused by `isIdenticalActivityReplay` and dropped, as the app already does for a refusal. Messages already posted keep their old ids; nothing is migrated.
   - The chat activity is already posted only after a confirmed write.
 - **If it fails:** offline, both writes are queued; the first to reach the server wins; the other is refused, the local value reverts to the winner's, and its author sees the reason. If both members marked the item eaten, both writes are accepted and the second activity message is refused and dropped, so one message is left (the name on it is that of the member whose app posted first).
-- **Tests (rules):** `ACTIVE` to `EATEN` allowed; `EATEN` to `DISCARDED` refused; `EATEN` to `ACTIVE` refused; same value accepted as a no-op; other field edited on a terminal item allowed. Emulator: two clients with different statuses leave one winner and one refusal; two clients marking eaten leave one chat message; each refusal reason (terminal, deleted, access lost, failed read) gives its message; the activity id is the same for two senders. Unit tests for the new class and for the id.
-- **Done when:** the rules tests pass, a refused status write shows the message that names its reason, and two members marking the same item eaten leave one chat message.
+- **Tests (rules):** `ACTIVE` to `EATEN` allowed; `EATEN` to `DISCARDED` refused; `EATEN` to `ACTIVE` refused; same value accepted as a no-op; other field edited on a terminal item allowed. Emulator: two clients with different statuses leave one winner and one refusal; two clients marking eaten leave one chat message; each refusal reason gives its message (for a status write: terminal, deleted, access lost, failed read; for an edit and a sharing write: deleted, access lost, failed read); the activity id is the same for two senders. Unit tests for the new class and for the id.
+- **Done when:** the rules tests pass, a refused edit, status or sharing write shows the message that names its reason, and two members marking the same item eaten leave one chat message.
 
 #### OP-04: `lastEditedBy` and `lastEditedAt`
 - **Size:** M/L. **Depends on:** OP-02, OP-03. **Policy:** §2.2, §5.
