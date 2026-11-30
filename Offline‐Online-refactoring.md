@@ -31,7 +31,7 @@ The policy is the reference. Section numbers below (§) point to it. Each task r
 | Track | Theme | Tasks | Can start | Owner |
 |---|---|---|---|---|
 | **0** | Tracking and policy wording | OP-00 | now | |
-| **A** | Item write path | OP-01, OP-02, OP-03, OP-04, OP-05, OP-06, OP-07 | OP-01, OP-02, OP-03 now | |
+| **A** | Item write path | OP-01, OP-02, OP-03, OP-04, OP-05 | OP-01, OP-02, OP-03 now | |
 | **B** | Chat and settings | OP-08, OP-09, OP-10 | OP-08, OP-10 now | |
 | **C** | Sync visibility and infrastructure | OP-11, OP-12, OP-13, OP-14, OP-15 | OP-11, OP-14 now | |
 | **D** | Finance foundations (phase 1 and start of phase 2) | OP-16, OP-17, OP-18 | all three now | |
@@ -46,8 +46,7 @@ Track 0   OP-00 (independent)
 
 Track A   OP-01 ─┐
           OP-02 ─┼─► OP-04 ─► OP-05
-          OP-03 ─┘     └────► OP-06 (optional)
-          OP-07 (soft: after OP-01..03, same screen)
+          OP-03 ─┘
 
 Track B   OP-08 ─► OP-09
           OP-10 (independent)
@@ -70,8 +69,8 @@ Track E   OP-17 + OP-18 ─► OP-19 ─► OP-20 ─┐
 
 | Shared file | Tasks that touch it | Rule |
 |---|---|---|
-| `ui/fridge/FridgeViewModel.kt` | OP-01, OP-02, OP-03, OP-07, OP-12, OP-06 | Each task edits its own function; merge the small ones first |
-| `model/item/FirebaseItemRepository.kt` | OP-01, OP-02, OP-03, OP-04, OP-06 | Same: one function each |
+| `ui/fridge/FridgeViewModel.kt` | OP-01, OP-02, OP-03, OP-12 | Each task edits its own function; merge the small ones first |
+| `model/item/FirebaseItemRepository.kt` | OP-01, OP-02, OP-03, OP-04 | Same: one function each |
 | `model/chat/FirebaseChatRepository.kt` | OP-03, OP-08, OP-09 | Same: one function each (OP-03 only touches `stableActivityId`) |
 | `firestore.rules` | OP-03, OP-04, OP-17 | Keep each change in its own block (items vs ledger) |
 | `docs/offline-online-policy.md` | every task (section 9 line) | Edit only your own line |
@@ -85,7 +84,7 @@ Merge order tip: small PRs first (OP-11, OP-10, OP-03), then medium ones. A bran
 |---|---|---|---|
 | D1 | A status write with the **same** value on an eaten or discarded item cannot be refused by rules (see OP-00). Accept it as a harmless no-op, or add a marker field to make it refusable? | OP-00, OP-03 | **Decided:** accept as a no-op. The marker-field alternative (`statusChangedAt`) is written in the policy in parentheses and stays possible later. One chat message needs a code change: drop the sender id from the activity message id (OP-03) |
 | D2 | Source of the "syncing" banner state: aggregate `hasPendingWrites` of all listeners, or `waitForPendingWrites()` | OP-13 | Present both with their failure behaviour in the issue, then decide |
-| D3 | Are the +/- buttons in scope? | OP-06 | Optional; do it last if time allows |
+| D3 | Are the +/- buttons in scope? | OP-06 (removed) | **Decided:** no. The buttons are out of scope and OP-06 is removed; a quantity changes only through the edit form |
 | D4 | Keep chat **activity** messages (eaten/discarded, replayed from a durable store) awaiting the server; queue only text messages | OP-08 | Yes |
 | D5 | Reopen #387 or create a tracking issue (it closed on merge, but its second criterion, "all implementations follow the rules", is still open) | OP-00 | A tracking issue linking one sub-issue per task |
 
@@ -107,6 +106,8 @@ Sizes are rough: **S** under ~150 changed lines, **M** a few hundred, **L** larg
 - **Done when:** the policy states only what the rules enforce, and the tracking issue lists every task below.
 
 ### Track A: item write path
+
+OP-06 (the +/- quantity buttons) and OP-07 (the confirmation before eaten or discarded) were removed from the plan, and their numbers are not reused.
 
 #### OP-01: Queued item creation
 - **Size:** S/M. **Depends on:** none. **Policy:** §1 (local first), §3, §9 (items).
@@ -146,7 +147,7 @@ Sizes are rough: **S** under ~150 changed lines, **M** a few hundred, **L** larg
 #### OP-04: `lastEditedBy` and `lastEditedAt`
 - **Size:** M/L. **Depends on:** OP-02, OP-03. **Policy:** §2.2, §5.
 - **Goal:** every user change records who made it and when (server time).
-- **Start from:** `firestore.rules` (item rules), `model/item/Item.kt`, `FirebaseItemRepository.kt` (every writer: `updateItem`, `setItemStatus`, `setItemSharing`, and OP-06 later), `toItemOrNull`.
+- **Start from:** `firestore.rules` (item rules), `model/item/Item.kt`, `FirebaseItemRepository.kt` (every writer: `updateItem`, `setItemStatus`, `setItemSharing`), `toItemOrNull`.
 - **Do:** rules require `lastEditedBy == request.auth.uid` and `lastEditedAt == request.time` for every change except the automatic `image` update; items without these fields stay valid; the parser tolerates missing fields and reads a pending timestamp with the estimate behaviour (`ServerTimestampBehavior.ESTIMATE`).
 - **If it fails:** a write with a wrong uid or a client time is refused like any other refusal.
 - **Tests (rules):** allowed with the caller's uid and server time; refused with another uid or a client time; the image-only update allowed without them; old items still readable and editable.
@@ -157,17 +158,6 @@ Sizes are rough: **S** under ~150 changed lines, **M** a few hundred, **L** larg
 - **Start from:** `ui/fridge/FridgeProductCard.kt` or the item detail, `model/user/MemberNameRepository.kt`, `ui/fridge/FridgeOwnerNames.kt`.
 - **Do:** after sync, show who touched the item last; show the estimated time while pending; show nothing for items without the fields. The attribution is per item, not per field; say so in the KDoc.
 - **Tests:** shown, hidden for old items, unknown member name, pending estimated time.
-
-#### OP-06: +/- quantity buttons (optional, decision D3)
-- **Size:** M. **Depends on:** OP-04. **Policy:** §2.3.
-- **Do:** `increment(+1)` or `increment(-1)` from the card; disabled at 1 and at 9999; the rules already check the result, so no quantity-rule change is needed. Show "The quantity cannot go below 1" or "above 9999" on refusal. **Never re-send an increment from application code and offer no retry**; only the SDK queue replays it.
-- **Tests:** two `-1` give `-2` in total; boundary values 0, 1, 9999, 10000; refusal reverts the value; no retry path exists.
-
-#### OP-07: Confirmation before eaten or discarded
-- **Size:** S. **Depends on:** soft after OP-01 to OP-03 (same screen). **Policy:** §2.4.
-- **Why:** there is no undo, and today `FridgeScreen.kt` calls `setItemStatus` directly while deletion already asks for confirmation.
-- **Do:** add a confirmation step for both actions, following the pattern of `requestRemoval`/`confirmRemoval` in its own small class rather than growing `FridgeViewModel`.
-- **Tests:** confirm, cancel, double tap, screen recreated while the dialog is open.
 
 ### Track B: chat and settings
 
@@ -222,7 +212,7 @@ Sizes are rough: **S** under ~150 changed lines, **M** a few hundred, **L** larg
 
 #### OP-16: Balances derived from the cache
 - **Size:** S (smaller than first estimated). **Depends on:** none. **Policy:** §2.6, §9 (finances).
-- **State today:** mostly done. `FirestoreHouseholdFinanceRepository` already publishes cached ledgers with `isSynced` false, `SettlementViewModel` shows an offline state only when the cache is empty, and the balances show "Showing cached balances. Waiting for the server to confirm them." (`settlement_cached_balances`). Tests exist (`cachedLedgerIsPublishedWithoutWaitingForServer` and `eachCachedOrPendingSourceMakesTheLedgerProvisional` in `FirestoreHouseholdFinanceRepositoryTest`).
+- **State today:** mostly done. `FirestoreHouseholdFinanceRepository` already publishes cached ledgers with `isSynced` false, `SettlementViewModel` shows an offline state only when the cache is empty, and the balances show "Showing cached balances. Waiting for the server to confirm them." (`settlement_cached_balances`). Tests exist (`cachedLedgerIsPublishedWithoutWaitingForServer` and `eachCachedOrPendingSourceMakesTheLedgerProvisionalUntilAcknowledged` in `FirestoreHouseholdFinanceRepositoryTest`).
 - **Start from:** `model/finance/FirestoreHouseholdFinanceRepository.kt`, `FirestoreHouseholdExpenseRepository.kt`, `FirestoreFinanceSnapshots.kt` (`isServerConfirmed`), `HouseholdFinanceSnapshot.kt`, `ui/finance/BalancesUiState.kt` (`Offline`), `BalancesScreen.kt`.
 - **Do:** check by hand in the app, offline with a filled cache, that balances show with the provisional note, and that an empty cache shows the offline state. `FirestoreHouseholdExpenseRepository` still skips cached snapshots (its own test asserts it) and no class in the app uses it: make it follow the same rule, or remove it if nothing will use it. Then remove the finance balances line from §9 of the policy.
 - **Tests:** the existing tests cover cached balances, the provisional flag and the empty cache; add only what the change to `FirestoreHouseholdExpenseRepository` needs.
