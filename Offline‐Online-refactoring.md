@@ -1,4 +1,4 @@
-The following is a guide to refactor the project in accordance to the new offline-online policy in .
+The following is a guide to refactor the project in accordance to the new offline-online policy in docs/offline-online-policy.md.
 
 # Offline policy alignment: work plan
 
