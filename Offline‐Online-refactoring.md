@@ -6,7 +6,7 @@ This page splits the work needed to make the code match [`docs/offline-online-po
 
 The policy is the reference. Section numbers below (§) point to it. Each task removes its own line from section 9 "Known gaps" of the policy when it merges.
 
-Warning : we must first start with the phase 1 refactoring and then do the phase 2 if we have time.
+Warning : we must first start with the phase 1 refactoring and then do the phase 2 (track E and a bit of track D) if we have time.
 
 ## 1. How to work on a task
 
