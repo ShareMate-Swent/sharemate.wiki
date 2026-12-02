@@ -1,5 +1,5 @@
 V1 
-
+---
 
 The following is a guide to refactor the project in accordance to the new offline-online policy in docs/offline-online-policy.md.
 
@@ -266,9 +266,17 @@ Sizes are rough: **S** under ~150 changed lines, **M** a few hundred, **L** larg
 - **Done when:** no code path calls a finance callable and the policy §9 has no finance line left.
 
 
+---
+
+
+
+
+
+
 
 V2 
 
+---
 The following is a guide to refactor the project in accordance to the new offline-online policy in docs/offline-online-policy.md.
 
 # Offline policy alignment: work plan
