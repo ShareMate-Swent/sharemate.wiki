@@ -1,5 +1,7 @@
 ### Version for M3
 
+Final 11/12/2026 - https://excalidraw.com/#json=cKWs3zLzI655dsQGWNctv,zIBIi6brHzUE9RqzPrEoiA
+
 Stephan 10/12/2026 - https://excalidraw.com/#json=06ZnJEXrgprK5lPMXzRZT,I-yxaCYhFWIKxOfpdsJTvw
 
 Elouan 10/12/2026 - https://excalidraw.com/#json=VYaPfKJeOwJIPLNyMRnxu,qnboO2b-mi7mal-XGT9W6Q
