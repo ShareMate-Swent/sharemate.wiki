@@ -2,7 +2,7 @@
 
 Every user story (`US-n`) and sub-story (`US-n.k`) with its GitHub issue. Tasks are `Task n.k` (n = the story number) and are listed under their story in the issue itself. A number is never reused: when an item is merged or removed, it is listed under *Retired numbers*.
 
-In issue bodies and PR descriptions, the previous number is kept in parentheses, for example `US-9.5 (US 2.2)`. State and milestone are as of 26 November 2026.
+In issue bodies and PR descriptions, the previous number is kept in parentheses, for example `US-9.5 (US 2.2)`. State and milestone are as of 10 December 2026.
 
 **Epics:** E1 [Core ShareMate Experience — M1](M1-Epic) · E2 [Automated Barcode Scanning & Shared Expenses](M2-Epic) · E3 Recipe Suggestions from the Fridge, E4 Household Chat Activity & Notifications, E5 Incident Reporting & Household Alerts ([M3 Epics](M3-Epics)). "Technical" and "Miscellaneous" are catch-all values of the Epic field, not epics.
 
@@ -12,29 +12,29 @@ In issue bodies and PR descriptions, the previous number is kept in parentheses,
 | US-2 | [#9](https://github.com/ShareMate-Swent/sharemate/issues/9) | Household Creation & Joining | E1 | M1 | closed |
 | US-3 | [#10](https://github.com/ShareMate-Swent/sharemate/issues/10) | Offline Virtual Fridge View | E1 | M2 | closed |
 | US-4 | [#11](https://github.com/ShareMate-Swent/sharemate/issues/11) | Add Item Manually to Fridge | E1 | M1 | closed |
-| US-5 | [#12](https://github.com/ShareMate-Swent/sharemate/issues/12) | Barcode Scanning for Quick Add | Technical | M2 | closed |
+| US-5 | #12 (issue deleted) | Barcode Scanning for Quick Add | Technical | M2 | closed |
 | US-6 | [#13](https://github.com/ShareMate-Swent/sharemate/issues/13) | Household Group Chat | Technical | M2 | closed |
-| US-7 | [#14](https://github.com/ShareMate-Swent/sharemate/issues/14) | Incident Reporting & Push Notifications | E5 | M3 | open |
+| US-7 | [#14](https://github.com/ShareMate-Swent/sharemate/issues/14) | Incident Reporting & Push Notifications | E5 | M3 | closed |
 | &nbsp;&nbsp;&nbsp;↳ US-7.1 | [#357](https://github.com/ShareMate-Swent/sharemate/issues/357) | Incident photo capture |  | M3 | closed |
 | &nbsp;&nbsp;&nbsp;↳ US-7.2 | [#358](https://github.com/ShareMate-Swent/sharemate/issues/358) | Incident photo storage |  | M3 | closed |
 | &nbsp;&nbsp;&nbsp;↳ US-7.3 | [#359](https://github.com/ShareMate-Swent/sharemate/issues/359) | Incident message type |  | M3 | closed |
 | &nbsp;&nbsp;&nbsp;↳ US-7.4 | [#360](https://github.com/ShareMate-Swent/sharemate/issues/360) | Incident message rules |  | M3 | closed |
-| &nbsp;&nbsp;&nbsp;↳ US-7.5 | [#361](https://github.com/ShareMate-Swent/sharemate/issues/361) | Report form in the chat |  | M3 | open |
-| &nbsp;&nbsp;&nbsp;↳ US-7.6 | [#362](https://github.com/ShareMate-Swent/sharemate/issues/362) | Send incident with retry |  | M3 | open |
-| &nbsp;&nbsp;&nbsp;↳ US-7.7 | [#363](https://github.com/ShareMate-Swent/sharemate/issues/363) | Incident alert card |  | M3 | open |
-| &nbsp;&nbsp;&nbsp;↳ US-7.8 | [#364](https://github.com/ShareMate-Swent/sharemate/issues/364) | Incident push notification |  | M3 | open |
-| US-8 | [#15](https://github.com/ShareMate-Swent/sharemate/issues/15) | Receipt Scanning & Expense Splitting | Technical | M2 | closed |
-| US-9 | [#16](https://github.com/ShareMate-Swent/sharemate/issues/16) | Automated Recipe Suggestions | E3 | M3 | open |
-| &nbsp;&nbsp;&nbsp;↳ US-9.1 | [#338](https://github.com/ShareMate-Swent/sharemate/issues/338) | Recipe service |  | M3 | open |
+| &nbsp;&nbsp;&nbsp;↳ US-7.5 | [#361](https://github.com/ShareMate-Swent/sharemate/issues/361) | Report form in the chat |  | M3 | closed |
+| &nbsp;&nbsp;&nbsp;↳ US-7.6 | [#362](https://github.com/ShareMate-Swent/sharemate/issues/362) | Send incident with retry |  | M3 | closed |
+| &nbsp;&nbsp;&nbsp;↳ US-7.7 | [#363](https://github.com/ShareMate-Swent/sharemate/issues/363) | Incident alert card |  | M3 | closed |
+| &nbsp;&nbsp;&nbsp;↳ US-7.8 | [#364](https://github.com/ShareMate-Swent/sharemate/issues/364) | Incident push notification |  | M3 | closed |
+| US-8 | #15 (issue deleted) | Receipt Scanning & Expense Splitting | Technical | M2 | closed |
+| US-9 | [#16](https://github.com/ShareMate-Swent/sharemate/issues/16) | Automated Recipe Suggestions | E3 | M3 | closed |
+| &nbsp;&nbsp;&nbsp;↳ US-9.1 | [#338](https://github.com/ShareMate-Swent/sharemate/issues/338) | Recipe service |  | M3 | closed |
 | &nbsp;&nbsp;&nbsp;↳ US-9.2 | [#339](https://github.com/ShareMate-Swent/sharemate/issues/339) | Available ingredients |  | M3 | closed |
 | &nbsp;&nbsp;&nbsp;↳ US-9.3 | [#340](https://github.com/ShareMate-Swent/sharemate/issues/340) | Ingredient expiry status |  | M3 | closed |
 | &nbsp;&nbsp;&nbsp;↳ US-9.4 | [#341](https://github.com/ShareMate-Swent/sharemate/issues/341) | Suggest Recipes button |  | M3 | closed |
-| &nbsp;&nbsp;&nbsp;↳ US-9.5 | [#342](https://github.com/ShareMate-Swent/sharemate/issues/342) | Recipe list |  | M3 | open |
-| &nbsp;&nbsp;&nbsp;↳ US-9.6 | [#343](https://github.com/ShareMate-Swent/sharemate/issues/343) | Full matches first |  | M3 | open |
-| &nbsp;&nbsp;&nbsp;↳ US-9.7 | [#344](https://github.com/ShareMate-Swent/sharemate/issues/344) | Recipe options (filter / sort bar) |  | M3 | open |
-| &nbsp;&nbsp;&nbsp;↳ US-9.8 | [#345](https://github.com/ShareMate-Swent/sharemate/issues/345) | Use expiring food first |  | M3 | open |
-| &nbsp;&nbsp;&nbsp;↳ US-9.9 | [#346](https://github.com/ShareMate-Swent/sharemate/issues/346) | Recipe instructions |  | M3 | open |
-| &nbsp;&nbsp;&nbsp;↳ US-9.10 | [#347](https://github.com/ShareMate-Swent/sharemate/issues/347) | Empty and error states |  | M3 | open |
+| &nbsp;&nbsp;&nbsp;↳ US-9.5 | [#342](https://github.com/ShareMate-Swent/sharemate/issues/342) | Recipe list |  | M3 | closed |
+| &nbsp;&nbsp;&nbsp;↳ US-9.6 | [#343](https://github.com/ShareMate-Swent/sharemate/issues/343) | Full matches first |  | M3 | closed |
+| &nbsp;&nbsp;&nbsp;↳ US-9.7 | [#344](https://github.com/ShareMate-Swent/sharemate/issues/344) | Recipe options (filter / sort bar) |  | M3 | closed |
+| &nbsp;&nbsp;&nbsp;↳ US-9.8 | [#345](https://github.com/ShareMate-Swent/sharemate/issues/345) | Use expiring food first |  | M3 | closed |
+| &nbsp;&nbsp;&nbsp;↳ US-9.9 | [#346](https://github.com/ShareMate-Swent/sharemate/issues/346) | Recipe instructions |  | M3 | closed |
+| &nbsp;&nbsp;&nbsp;↳ US-9.10 | [#347](https://github.com/ShareMate-Swent/sharemate/issues/347) | Empty and error states |  | M3 | closed |
 | US-10 | [#17](https://github.com/ShareMate-Swent/sharemate/issues/17) | Edit, Consume or Discard an Item | E1 | M1 | closed |
 | US-11 | [#18](https://github.com/ShareMate-Swent/sharemate/issues/18) | Filter and Sort Items | E1 | M1 | closed |
 | US-12 | [#19](https://github.com/ShareMate-Swent/sharemate/issues/19) | Shared and Personal Items | Technical | M2 | closed |
@@ -42,7 +42,7 @@ In issue bodies and PR descriptions, the previous number is kept in parentheses,
 | US-14 | [#21](https://github.com/ShareMate-Swent/sharemate/issues/21) | Scan Expiry Dates | E2 | M3 | closed |
 | US-15 | [#22](https://github.com/ShareMate-Swent/sharemate/issues/22) | Private or Shared Fridge | — | M2 | closed |
 | US-16 | [#23](https://github.com/ShareMate-Swent/sharemate/issues/23) | App Navigation | E1 | M1 | closed |
-| US-17 | [#26](https://github.com/ShareMate-Swent/sharemate/issues/26) | Images of items in the fridge | E1 | M2 | open |
+| US-17 | [#26](https://github.com/ShareMate-Swent/sharemate/issues/26) | Images of items in the fridge | E1 | M2 | closed |
 | US-18 | [#87](https://github.com/ShareMate-Swent/sharemate/issues/87) | Leave a Household | E1 | M1 | closed |
 | US-19 | [#95](https://github.com/ShareMate-Swent/sharemate/issues/95) | Sign in with Google | E1 | M1 | closed |
 | US-20 | [#106](https://github.com/ShareMate-Swent/sharemate/issues/106) | Expiry Notifications Parameters | Technical | M2 | closed |
@@ -51,7 +51,7 @@ In issue bodies and PR descriptions, the previous number is kept in parentheses,
 | US-23 | [#139](https://github.com/ShareMate-Swent/sharemate/issues/139) | Barcode Data Recognition | E2 | M2 | closed |
 | US-24 | [#140](https://github.com/ShareMate-Swent/sharemate/issues/140) | Item Preview & Editing | E2 | M2 | closed |
 | US-25 | [#141](https://github.com/ShareMate-Swent/sharemate/issues/141) | Automatic Inventory Update | E2 | M2 | closed |
-| US-26 | [#142](https://github.com/ShareMate-Swent/sharemate/issues/142) | Buyer Assignment | E2 | M3 | open |
+| US-26 | [#142](https://github.com/ShareMate-Swent/sharemate/issues/142) | Buyer Assignment | E2 | M3 | closed |
 | US-27 | [#143](https://github.com/ShareMate-Swent/sharemate/issues/143) | Balance Summary | E2 | M2 | closed |
 | US-28 | [#144](https://github.com/ShareMate-Swent/sharemate/issues/144) | Record Settlement | E2 | M2 | closed |
 | US-29 | [#145](https://github.com/ShareMate-Swent/sharemate/issues/145) | Receipt Scanning & Data Extraction | E2 | M2 | closed |
@@ -60,11 +60,12 @@ In issue bodies and PR descriptions, the previous number is kept in parentheses,
 | US-32 | [#268](https://github.com/ShareMate-Swent/sharemate/issues/268) | Add and change my profile photo | — | M3 | closed |
 | US-33 | [#265](https://github.com/ShareMate-Swent/sharemate/issues/265) | Fridge activity badges in the household chat | E4 | M3 | closed |
 | US-34 | [#264](https://github.com/ShareMate-Swent/sharemate/issues/264) | Show pseudo instead of Firebase id in the Fridge Owner filter | Miscellaneous | M2 | closed |
-| US-35 | [#300](https://github.com/ShareMate-Swent/sharemate/issues/300) | Keep and review scanned receipts | Technical | M3 | open |
-| US-36 | [#315](https://github.com/ShareMate-Swent/sharemate/issues/315) | Notification on household chat received | E4 | M3 | open |
+| US-35 | [#300](https://github.com/ShareMate-Swent/sharemate/issues/300) | Keep and review scanned receipts | Technical | M3 | closed |
+| US-36 | [#315](https://github.com/ShareMate-Swent/sharemate/issues/315) | Notification on household chat received | E4 | M3 | closed |
 | US-37 | [#367](https://github.com/ShareMate-Swent/sharemate/issues/367) | Record scanned purchases as shared expenses | E2 | M3 | closed |
-| US-38 | [#428](https://github.com/ShareMate-Swent/sharemate/issues/428) | Redesign Receipt and share saved receipts with household members | — | M3 | open |
-| &nbsp;&nbsp;&nbsp;↳ US-38.3 | [#432](https://github.com/ShareMate-Swent/sharemate/issues/432) | Coordinate receipt history and recoverable edits |  | M3 | open |
+| US-38 | [#428](https://github.com/ShareMate-Swent/sharemate/issues/428) | Redesign Receipt and share saved receipts with household members | — | M3 | closed |
+| &nbsp;&nbsp;&nbsp;↳ US-38.3 | [#432](https://github.com/ShareMate-Swent/sharemate/issues/432) | Coordinate receipt history and recoverable edits |  | M3 | closed |
+| US-39 | [#783](https://github.com/ShareMate-Swent/sharemate/issues/783) | Favorite recipes | E3 | M3 | open |
 
 ## Previous numbering
 
@@ -90,4 +91,5 @@ US-14 keeps its numbering: `Task 14.1` ([#447](https://github.com/ShareMate-Swen
 * #350 (Non-blocking Posting) and #351 (Undo Cleans the Badge): issues removed; the requirements are in [#274](https://github.com/ShareMate-Swent/sharemate/issues/274) (Task 33.2).
 * #354 (Send Notification on New Message): issue removed; the content is in [#315](https://github.com/ShareMate-Swent/sharemate/issues/315) (US-36).
 * `US-30` ([#146](https://github.com/ShareMate-Swent/sharemate/issues/146)): closed as a duplicate of `US-14` ([#21](https://github.com/ShareMate-Swent/sharemate/issues/21)); use US-14.
+* #12 (`US-5`) and #15 (`US-8`): issues deleted from GitHub. The stories keep their numbers in the table above.
 * #35, #114, #147, #194, #259, #314, #378, #451: numbers with no issue and no pull request (deleted or transferred).
